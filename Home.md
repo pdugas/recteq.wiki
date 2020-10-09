@@ -6,11 +6,11 @@ Please submit [issues](https://github.com/pdugas/recteq/issues/) to report defec
 
 ## IP Address, Device ID & Local Key
 
-When configuring a grill or smoker, you need to enter three values; IP address, device ID, and local key. The first two are pretty simple but the last one can get tricky.
+When configuring a grill or smoker, you need to enter three values; IP address, device ID, and local key. 
 
-The simplest is the IP address. It can usually be found if you dig into the logs for your DHCP server. Poke around on your router for that. My grill registered using `ESP_######` as the name where the part after the "_" is part of the MAC address. Alternatively, you could run `tcpdump -n port 6666 or port 6667` to listen for the broadcasts. The grill broadcasts on port 6666 (older 3.1 protocol) or 6667 (newer 3.3 protocol) periodically.
+I found the simplest approach for me was to get them from my Android phone that has the recteq app installed and configured already. I connect it via USB to my laptop and enable MTP access. My laptop can now access the phone's file system. I found `Phone/Android/data/com.ym.rectecgrill/cache/1.abj` has logs from the app with details of messages too and from the central server. Search for the `gwId` and `localKey` values; these are the device ID and local key values, respectively. The IP address of the grill is in there too.
 
-[tuyapower project](https://github.com/jasonacox/tuyapower) can be used to scan more intelligently for Tuya devices (the embedded controller in the recteq) on your network. The IP address it shows (10.0.0.100 below) is the one you want. The ID value in the output is the 20-digit device ID needed. The product value in the output **_is not the local key_**!
+If accessing the phone doesn't work, [tuyapower project](https://github.com/jasonacox/tuyapower) can be used to scan for Tuya devices (the embedded controller in the recteq) on your network. The IP address it shows (10.0.0.100 below) is the one you want. The ID value in the output is the 20-digit device ID needed. The product value in the output **_is not the local key_**!
 
 ```shell
 # python -m tuyapower
@@ -25,7 +25,4 @@ FOUND Device [Valid payload]: 10.0.0.100
 Scan Complete!  Found 1 devices.
 ```
 
-[tuyapower](https://github.com/jasonacox/tuya) has some notes on how to get the local key but I found it on my Android phone much easier. I connected the phone via USB to my laptop, allow MTP access, then I could browse the filesystem on the phone. I found `Phone/Android/data/com.ym.rectecgrill/cache/1.abj` has logs from the app and includes JSON-formatted messages that include a `localKey` property. That's the 16-digit local key value needed here.
-
-> **NOTE** - Hey recteq, if you're listening, please just expose this value in the app!
-
+[tuyapower](https://github.com/jasonacox/tuya) has some notes on how to get the local key but I've not needed to dig into that approach myself. If someone has notes to clarify the steps, let me know.
