@@ -26,3 +26,7 @@ Scan Complete!  Found 1 devices.
 ```
 
 [tuyapower](https://github.com/jasonacox/tuya) has some notes on how to get the local key but I've not needed to dig into that approach myself. If someone has notes to clarify the steps, let me know.
+
+## Force Fahrenheit
+
+It seems some people have their HA configured for Metric units for weather and thermostats and such but do their cooking using Fahrenheit instead of Celsius. _Hello Canada!_ The "Force Fahrenheit" option is for useful in this case. Tap the OPTIONS button on the Rectec integration under **Configuration** &raquo; **Integrations** to get to the setting. It does nothing when HA is set to Imperial units but when using Metric, the option causes the logic to display Fahrenheit values even though the UI displays °C.
